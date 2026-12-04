@@ -84,7 +84,12 @@ export function evaluate(node: any, env: Environment): obj.BObject | null {
     for (const stmt of node.statements) {
       result = evaluate(stmt, env);
       if (result) {
-        if (result instanceof obj.ReturnValue || result instanceof obj.ErrorObj) return result;
+        if (
+          result instanceof obj.ReturnValue ||
+          result instanceof obj.ErrorObj ||
+          result instanceof obj.Break ||
+          result instanceof obj.Continue
+        ) return result;
       }
     }
     return result;
